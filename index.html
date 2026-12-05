@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>문과 회전축 | 어게인 실험과학 수학학원</title>
+<meta name="description" content="문손잡이는 왜 경첩에서 멀리 있을까? 문을 여러 곳에서 당겨 보고, 손이 움직인 거리를 비교하고, 상판을 들어 보며 회전축을 복습해요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='4' width='16' height='25' rx='2' fill='none' stroke='%2324407e' stroke-width='3.5'/%3E%3Ccircle cx='20' cy='17' r='2.4' fill='%2324407e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#e8f4fd; --sky2:#bfe0f8; --blue:#3a9ae0; --blue-d:#2476b8; --line:#d3e7f5;
+  --warm:#ff8a3d; --warm-d:#c9530f; --warm-s:#fff0e3;
+  --navy:#24407e; --navy-d:#172c5c;
+  --ruby:#d81e4a; --ruby-d:#a3102f; --ink:#33414f; --sub:#566575;
+  --good:#1a7a4c; --good-s:#e3f6ec; --bad:#c8283a; --bad-s:#ffe9ec;
+  --wood:#dcab6b; --wood-d:#8a5a2b; --band:#e0a526; --steel:#8b98a6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500;background:#fff}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+header,nav,.bbtn,.say,.card h2,.quiz,footer,.toast,.pill,.rng,.cnt,.core,.rec,.bar,svg text{font-family:"Jua","Noto Sans KR",sans-serif}
+:focus-visible{outline:4px solid var(--warm);outline-offset:2px}
+
+.bbtn{font-size:22px;min-height:60px;min-width:140px;padding:8px 26px;color:#fff;background:var(--navy);border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 5px 0 var(--navy-d);word-break:keep-all;line-height:1.2}
+.bbtn:active,.bbtn.down{transform:translateY(3px)}
+.bbtn.white{background:#fff;color:var(--navy);box-shadow:inset 0 -6px 0 rgba(0,0,0,.05),0 5px 0 var(--line);border:3px solid var(--sky2)}
+.bbtn.orange{background:var(--warm);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 5px 0 var(--warm-d)}
+
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 3px 0 var(--line);padding:8px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.titles{flex:1;min-width:0}
+.brand{font-size:16px;color:var(--sub)}
+h1{margin:0;font-weight:400;font-size:clamp(22px,3.1vw,30px);color:var(--navy);line-height:1.18;word-break:keep-all}
+h1 small{font-size:.66em;color:var(--warm-d);margin-left:8px;display:inline-block}
+.share{min-width:0;font-size:18px;min-height:50px;padding:6px 20px;flex:none;display:flex;align-items:center;gap:6px}
+.share svg{width:20px;height:20px;flex:none}
+
+nav{max-width:1100px;width:100%;margin:10px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{min-height:54px;border-radius:18px;background:var(--sky);font-size:clamp(17px,2vw,22px);line-height:1.15;padding:4px;
+  border:3px solid transparent;word-break:keep-all;text-align:center;color:var(--navy)}
+.tab.on{background:var(--warm-s);border-color:var(--warm);color:var(--warm-d)}
+
+main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:10px 16px 16px}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--sky);border-radius:24px;padding:14px;margin-bottom:14px}
+.card h2{margin:2px 0 8px;font-weight:400;text-align:center;color:var(--navy);font-size:clamp(22px,2.8vw,30px);line-height:1.25;word-break:keep-all}
+.white-box{background:#fff;border-radius:18px;box-shadow:0 0 0 3px var(--line);padding:10px}
+.white-box svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto}
+.say{min-height:2.9em;margin:12px 4px 10px;text-align:center;font-size:clamp(19px,2.3vw,25px);line-height:1.45;word-break:keep-all}
+.say b{font-weight:400;color:var(--warm-d)}
+.say.good b{color:var(--good)}
+.say.bad b{color:var(--bad)}
+.say small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:.78em;color:var(--sub);margin-top:2px}
+.note{margin:0;background:#fff;border-radius:16px;padding:10px 14px;font-size:clamp(15px,1.8vw,18px);line-height:1.6;word-break:keep-all}
+.note b{color:var(--navy)}
+.note p{margin:0}
+.note p+p{margin-top:4px}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cnt{text-align:center;font-size:clamp(18px,2.3vw,23px);color:var(--sub);margin:0 0 8px;word-break:keep-all}
+.cnt b{font-weight:400;color:var(--good);font-size:1.25em}
+.core{margin:12px 0 0;background:var(--good-s);box-shadow:0 0 0 3px #a9dcc1;border-radius:16px;padding:12px 14px;text-align:center;color:var(--good);font-size:clamp(20px,2.5vw,26px);line-height:1.45;word-break:keep-all}
+.core span{display:block;font-size:.75em;color:var(--sub)}
+
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.pill{font-size:clamp(17px,2vw,20px);padding:4px 14px;border-radius:999px;background:var(--sky);color:var(--navy)}
+.pill b{font-weight:400;color:var(--warm-d)}
+.pill.go{background:var(--good-s);color:var(--good)}
+.rng{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 12px;margin-top:12px;
+  box-shadow:0 0 0 3px var(--line);font-size:clamp(17px,2.1vw,21px);line-height:1.2;color:var(--navy)}
+.rng input{width:100%;height:44px;accent-color:var(--warm-d);margin:0;touch-action:pan-y}
+.rng output{min-width:3.4em;text-align:right;color:var(--warm-d)}
+.rng.b input{accent-color:var(--blue-d)}
+.rng.b output{color:var(--blue-d)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-.05em}
+.dot.a,.fill.a{background:var(--warm)}
+.dot.b,.fill.b{background:var(--blue)}
+
+/* 기록 표 */
+.rec{width:100%;max-width:440px;margin:12px auto 0;border-collapse:separate;border-spacing:0;background:#fff;border-radius:14px;overflow:hidden;
+  box-shadow:0 0 0 3px var(--line);font-size:clamp(16px,2vw,19px);text-align:center}
+.rec th{background:var(--navy);color:#fff;font-weight:400;padding:6px 4px;word-break:keep-all}
+.rec td{padding:5px 4px;border-top:2px solid var(--line)}
+.rec tr.on td{background:var(--warm-s);color:var(--warm-d)}
+.rec td.empty{color:var(--sub)}
+
+/* 막대 그래프 */
+.bars{display:grid;gap:10px;margin:12px auto 0;max-width:560px}
+.bar{display:grid;grid-template-columns:7.2em 1fr 4.4em;align-items:center;gap:8px;font-size:clamp(16px,2vw,20px);line-height:1.2;word-break:keep-all}
+.bar>b{font-weight:400;text-align:right;color:var(--navy)}
+.track{height:24px;background:#fff;border-radius:12px;box-shadow:0 0 0 3px var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:12px;transition:width .25s}
+.fill.g{background:var(--steel)}
+.fill.w{background:var(--warm)}
+
+.card h2,.say,.core,.q,.fb,.cnt{text-wrap:balance}
+
+/* 그림 */
+.grab{touch-action:none;cursor:grab}
+.grab:active{cursor:grabbing}
+.draw{pointer-events:none}
+.lab{font-size:16px;fill:var(--navy)}
+.lab.s{font-size:14px;fill:var(--sub)}
+
+/* OX */
+.quiz{max-width:880px;margin:0 auto;text-align:center}
+.score{font-size:24px;color:var(--sub)}
+.score b{font-weight:400;color:var(--warm-d);font-size:1.3em}
+.q{background:var(--sky);border-radius:28px;padding:24px 20px;margin:10px 0;font-size:clamp(24px,3.4vw,34px);line-height:1.38;word-break:keep-all;min-height:130px;display:grid;place-items:center}
+.ox{display:flex;gap:20px;justify-content:center}
+.ox button{width:min(42%,220px);aspect-ratio:1.45;border-radius:32px;font-size:clamp(70px,12vw,100px);line-height:1;color:#fff;font-family:system-ui,sans-serif;font-weight:800}
+.ox .o{background:var(--blue);box-shadow:0 8px 0 var(--blue-d)}
+.ox .x{background:var(--ruby);box-shadow:0 8px 0 var(--ruby-d)}
+.ox button:active{transform:translateY(4px)}
+.ox button:disabled{opacity:.4}
+.fb{min-height:66px;margin:16px 0 8px;font-size:clamp(20px,2.8vw,27px);line-height:1.4;word-break:keep-all}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+
+footer{background:var(--sky);padding:14px;text-align:center;font-size:17px;color:var(--navy);line-height:1.6;word-break:keep-all}
+footer span{white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:20px;padding:12px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99;white-space:nowrap}
+.toast.on{opacity:1}
+.conf{position:fixed;top:-20px;width:14px;height:14px;z-index:98;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media (max-width:760px){
+  header{padding:6px 10px}
+  .head-in{gap:6px}
+  .brand{font-size:13px}
+  h1 small{display:block;margin:0;font-size:16px}
+  .share.bbtn{font-size:15px;min-height:44px;min-width:0;padding:4px 12px;gap:4px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 3px 0 var(--navy-d)}
+  .share svg{width:16px;height:16px}
+  nav{margin-top:8px;padding:0 10px;gap:6px}
+  .tab{min-height:48px;border-radius:14px;font-size:clamp(14px,4.2vw,17px);padding:4px 0}
+  main{padding:8px 10px 12px}
+  .card{padding:12px 8px;border-radius:20px}
+  .white-box{padding:6px}
+  .bbtn{font-size:20px;min-height:54px;min-width:120px;padding:6px 18px}
+  .say{min-height:4.35em}
+  .rng{gap:8px;padding:6px 10px}
+  .bar{grid-template-columns:6.4em 1fr 3.9em;gap:6px}
+  footer{font-size:16px;padding:14px 6px}
+}
+</style>
+</head>
+<body>
+<header><div class="head-in">
+  <div class="titles"><div class="brand">어게인 실험과학 수학학원</div><h1>문과 회전축 <small>문손잡이는 왜 경첩에서 멀리 있을까?</small></h1></div>
+  <button class="bbtn share" id="share">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    <span>공유하기</span>
+  </button>
+</div></header>
+
+<nav>
+  <button class="tab" data-t="0">문 당기기</button>
+  <button class="tab" data-t="1">손이 움직인 거리</button>
+  <button class="tab" data-t="2">상판 들기</button>
+  <button class="tab" data-t="3">OX 퀴즈</button>
+</nav>
+
+<main>
+<!-- ① 문 당기기 -->
+<section class="panel" id="p0">
+  <div class="card">
+    <h2>어디를 당기면 문이 쉽게 돌까?</h2>
+    <p class="cnt">당겨 본 자리 <b id="dN">0</b>곳</p>
+    <div class="white-box">
+      <svg id="dSvg" viewBox="0 0 440 270" role="img" aria-label="위에서 본 문. 왼쪽 끝에 경첩이 있고, 문에 붙인 고무줄을 문과 직각으로 당겨요">
+        <rect x="0" y="54" width="40" height="20" fill="#b9c4cf"/><rect x="412" y="54" width="28" height="20" fill="#b9c4cf"/>
+        <text class="lab" x="8" y="22">경첩 (회전축)</text><path d="M30 28L45 55" stroke="var(--navy)" stroke-width="2"/>
+        <text class="lab s" x="432" y="22" text-anchor="end">위에서 본 모습</text>
+        <g class="draw" id="dDraw"></g>
+        <circle class="grab" id="dGrab" r="32" fill="transparent"/>
+      </svg>
+      <div class="pills"><span class="pill">처음 길이 : 5cm</span><span class="pill" id="dLen"></span><span class="pill" id="dDoor"></span></div>
+    </div>
+    <label class="rng"><span>당길 자리 (경첩에서)</span><input type="range" id="dR" min="10" max="80" step="5" value="20"><output id="dRv"></output></label>
+    <p class="say" id="dSay" aria-live="polite"></p>
+    <div class="row"><button class="bbtn orange" id="dPull">꾹 눌러 당기기</button><button class="bbtn white" id="dReset">문 닫기</button></div>
+    <table class="rec"><thead><tr><th>당긴 곳 (경첩에서)</th><th>늘어난 길이</th></tr></thead><tbody id="dRec"></tbody></table>
+    <p class="core" id="dCore" hidden><span>핵심</span>회전축에서 멀리 떨어진 곳을 밀수록 같은 물체를 더 작은 힘으로 돌릴 수 있다</p>
+  </div>
+  <div class="note">
+    <p><b>경첩</b> : 문을 문틀에 이어 주는 쇠붙이. 문은 경첩을 지나는 세로 직선을 <b>회전축</b>으로 하여 돌아요.</p>
+    <p><b>늘어난 길이</b> : 당길 때 길이에서 처음 길이를 뺀 값. 길게 늘어날수록 큰 힘으로 당긴 거예요.</p>
+    <p>고무줄은 문과 직각으로 당겨요. 그림 속 숫자는 어림한 값이라 실제 문과는 조금 달라요.</p>
+  </div>
+</section>
+
+<!-- ② 손이 움직인 거리 -->
+<section class="panel" id="p1">
+  <div class="card">
+    <h2>문을 직각까지 열면 손은 얼마나 움직일까?</h2>
+    <div class="white-box">
+      <svg id="hSvg" viewBox="0 0 400 392" role="img" aria-label="위에서 본 문과 두 손. 문을 직각까지 열면 두 손이 곡선을 그려요">
+        <rect x="0" y="36" width="36" height="20" fill="#b9c4cf"/><rect x="368" y="36" width="32" height="20" fill="#b9c4cf"/>
+        <text class="lab" x="34" y="84" text-anchor="end">경첩</text>
+        <g class="draw" id="hDraw"></g>
+      </svg>
+      <div class="bars">
+        <div class="bar"><span><i class="dot a"></i>손 1 · <span id="hAd"></span></span><div class="track"><div class="fill a" id="hAf"></div></div><b id="hAv"></b></div>
+        <div class="bar"><span><i class="dot b"></i>손 2 · <span id="hBd"></span></span><div class="track"><div class="fill b" id="hBf"></div></div><b id="hBv"></b></div>
+      </div>
+    </div>
+    <label class="rng"><span><i class="dot a"></i>손 1 자리</span><input type="range" id="hA" min="10" max="80" step="5" value="20"><output id="hAo"></output></label>
+    <label class="rng b"><span><i class="dot b"></i>손 2 자리</span><input type="range" id="hB" min="10" max="80" step="5" value="70"><output id="hBo"></output></label>
+    <p class="say" id="hSay" aria-live="polite"></p>
+    <div class="row"><button class="bbtn" id="hGo">문 열기</button></div>
+    <p class="core" id="hCore" hidden>먼 곳은 힘이 덜 드는 대신 손이 더 많이 움직여요</p>
+  </div>
+  <div class="note">
+    <p><b>지레</b> : 막대의 한 곳을 받치고 그곳을 중심으로 돌려, 물체를 움직이는 도구</p>
+    <p>문을 직각까지 열면 손은 원의 4분의 1만큼 곡선을 그려요. 회전축에서 멀수록 그 곡선이 길어요.</p>
+    <p>병따개나 스패너도 회전축에서 먼 손잡이 끝을 잡으면 힘이 덜 들어요.</p>
+  </div>
+</section>
+
+<!-- ③ 상판 들기 -->
+<section class="panel" id="p2">
+  <div class="card">
+    <h2>상판은 어디를 들면 쉬울까?</h2>
+    <div class="white-box">
+      <svg id="lSvg" viewBox="0 0 400 352" role="img" aria-label="옆에서 본 들리는 다리. 왼쪽 탑에 볼트가 있고 오른쪽 교각이 상판 끝을 받쳐요">
+        <rect x="0" y="326" width="400" height="12" fill="#e4eaf0" stroke="#c3ccd6" stroke-width="2"/>
+        <g class="draw" id="lDraw"></g>
+      </svg>
+      <div class="bars">
+        <div class="bar"><span>상판 무게</span><div class="track"><div class="fill g" id="lWf"></div></div><b>1배</b></div>
+        <div class="bar"><span>드는 힘</span><div class="track"><div class="fill w" id="lFf"></div></div><b id="lFv"></b></div>
+      </div>
+    </div>
+    <label class="rng"><span>드는 자리 (회전축에서)</span><input type="range" id="lR" min="3" max="26" step="1" value="26"><output id="lRv"></output></label>
+    <p class="say" id="lSay" aria-live="polite"></p>
+    <div class="row"><button class="bbtn" id="lGo">상판 들기</button></div>
+    <p class="core" id="lCore" hidden>상판의 한쪽 끝을 회전축에 걸면, 반대쪽 끝이 들리는 다리가 된다</p>
+  </div>
+  <div class="note">
+    <p><b>볼트</b>가 회전축이 되어, 상판의 반대쪽 끝이 위로 들려요.</p>
+    <p><b>지지대</b> : 물체를 아래에서 받쳐, 그 무게를 땅으로 전하는 부분. 상판을 내리면 탑과 교각이 양 끝을 받쳐서, 상판에 실린 하중이 두 지지대를 지나 바닥으로 전해져요.</p>
+    <p>상판은 절반(약 45도)까지만 들어요. 끝까지 세우면 뒤로 넘어가요. 드는 힘은 상판 무게만 따져 어림한 값이에요.</p>
+  </div>
+</section>
+
+<!-- ④ OX -->
+<section class="panel" id="p3">
+  <div class="quiz">
+    <div class="score"><span id="qn">1</span> / <span id="qt"></span> · 맞힌 수 <b id="sc">0</b></div>
+    <div class="q" id="q"></div>
+    <div class="ox" id="ox"><button class="o" data-a="O" aria-label="O">O</button><button class="x" data-a="X" aria-label="X">X</button></div>
+    <div class="fb" id="qfb" aria-live="polite"></div>
+    <div class="row"><button class="bbtn" id="qnext" hidden>다음 문제</button></div>
+  </div>
+</section>
+</main>
+
+<footer><span>어게인 실험과학 수학학원</span> · <span>교육문의 010.2976.5774</span></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const ease=k=>1-(1-k)**3;
+const r1=v=>Math.round(v*10)/10;                       // 소수 첫째 자리까지 (9 · 2.6)
+
+/* ---------- 탭 · 공유하기 · 색종이 ---------- */
+function showTab(t){
+  $$('.tab').forEach((b,j)=>{ b.classList.toggle('on',j===t); b.setAttribute('aria-current',j===t); });
+  $$('.panel').forEach((p,j)=>p.classList.toggle('on',j===t));
+}
+$$('.tab').forEach(b=>b.onclick=()=>showTab(+b.dataset.t));
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1800); }
+$('#share').onclick=async()=>{
+  const url=location.href.split('#')[0];
+  if(navigator.share){ try{ await navigator.share({title:'문과 회전축',text:'어게인 실험과학 수학학원 · 문손잡이는 왜 경첩에서 멀리 있을까?',url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); }
+  catch(e){ const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast('주소가 복사됐어요');
+};
+function confetti(){
+  if(calm.matches) return;
+  const cols=['#3a9ae0','#ff8a3d','#24407e','#ffd23f','#2a9d5c'];
+  for(let i=0;i<70;i++){ const d=document.createElement('div'); d.className='conf';
+    d.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%5]};border-radius:${i%2?'50%':'3px'};animation-duration:${1.4+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s`;
+    document.body.appendChild(d); setTimeout(()=>d.remove(),3600); }
+}
+function say(el,html,kind=''){ if(el.dataset.h===html) return; el.dataset.h=html; el.className='say '+kind; el.innerHTML=html; }
+// ms 동안 step(0→1). 움직임 줄이기 설정이면 바로 끝. 돌려주는 함수를 부르면 멈춤
+function tween(ms,step,done=()=>{}){
+  if(calm.matches){ step(1); done(); return ()=>{}; }
+  let id; const t0=performance.now(), f=t=>{ const k=clamp((t-t0)/ms,0,1); step(k); if(k<1) id=requestAnimationFrame(f); else done(); };
+  id=requestAnimationFrame(f); return ()=>cancelAnimationFrame(id);
+}
+
+/* ---------- 그림 공통 (점 = [x, y]) ---------- */
+const line=(p,q,c,w,extra='')=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+const stick=(p,q,w=9)=>line(p,q,'var(--wood-d)',w+3)+line(p,q,'var(--wood)',w);
+const add=(p,v,k=1)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+const dirOf=deg=>{ const a=deg*Math.PI/180; return [Math.cos(a),Math.sin(a)]; };   // 그림 좌표 : 아래가 +
+const arrowHead=(tip,v,c,s=12)=>{ const n=[-v[1],v[0]], b=add(tip,v,-s); return `<path d="M${tip}L${add(b,n,s*.6)}L${add(b,n,-s*.6)}z" fill="${c}"/>`; };
+// 문 (위에서 본 모습) : 경첩 h에서 deg만큼 열린 폭 80cm 문과 10cm 눈금
+function doorTop(h,S,deg,th=10){
+  let t=''; for(let c=10;c<=80;c+=10){ const x=h[0]+c*S; t+=line([x,h[1]-th/2],[x,h[1]-th/2-6],'var(--sub)',2)+`<text class="lab s" x="${x}" y="${h[1]-th/2-10}" text-anchor="middle">${c===80?'80cm':c}</text>`; }
+  return `<g transform="rotate(${deg} ${h})">${t}<rect x="${h[0]}" y="${h[1]-th/2}" width="${80*S}" height="${th}" rx="3" fill="var(--wood)" stroke="var(--wood-d)" stroke-width="2"/>
+    <rect x="${h[0]+75*S}" y="${h[1]+th/2}" width="14" height="6" rx="3" fill="var(--steel)"/></g><circle cx="${h[0]}" cy="${h[1]}" r="7" fill="var(--navy)"/>`;
+}
+// 손가락 · 마우스로 끌기. 끄는 동안 화면이 같이 움직이지 않게 한다
+function draggable(el,svg,{start,move,end}){
+  const at=e=>{ const c=svg.createSVGPoint(); c.x=e.clientX; c.y=e.clientY; const p=c.matrixTransform(svg.getScreenCTM().inverse()); return [p.x,p.y]; };
+  el.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+  el.addEventListener('pointerdown',e=>{ e.preventDefault(); el.setPointerCapture(e.pointerId); start&&start(at(e)); });
+  el.addEventListener('pointermove',e=>{ if(el.hasPointerCapture(e.pointerId)) move(at(e)); });
+  el.addEventListener('lostpointercapture',()=>end&&end());
+}
+
+/* ---------- ① 문 당기기 ---------- */
+// 문이 돌기 시작하는 늘어난 길이 = K ÷ 거리 (20cm → 9cm, 40cm → 4.5cm, 70cm → 약 2.6cm). 거리가 2배면 길이는 절반
+const DS=4.5, DH=[48,64], L0=5, K=180, OPEN=25, PULL=5;     // cm당 4.5, 처음 길이 5cm, 열리는 각 25도, 꾹 누르면 1초에 5cm
+const need=d=>K/d;
+let dd=20, st=0, dth=0, opened=false, holdId=0, stopD=()=>{};
+const recs=new Map();
+function drawD(){
+  const u=dirOf(dth), n=[-u[1],u[0]], A=add(DH,u,dd*DS), E=add(A,n,(L0+st)*DS), N0=add(A,n,L0*DS), w=Math.max(5,10-st*.3);
+  let h=doorTop(DH,DS,dth)
+    +line(A,E,'var(--band)',w)+line(A,E,'#fff',Math.max(1.5,w-5))                                  // 고무줄 (고리)
+    +`<rect x="${A[0]-7}" y="${A[1]-7}" width="14" height="14" rx="2" fill="#fff" fill-opacity=".85" stroke="var(--sub)" stroke-width="1.5" transform="rotate(${dth} ${A})"/>`   // 테이프
+    +line(add(N0,u,-10),add(N0,u,10),'var(--navy)',2,'stroke-dasharray="3 3"');                      // 처음 길이 자리
+  if(st>.25){ const a=add(N0,u,16), b=add(E,u,16);
+    h+=line(a,b,'var(--warm-d)',3)+line(add(a,u,-5),add(a,u,5),'var(--warm-d)',3)+line(add(b,u,-5),add(b,u,5),'var(--warm-d)',3)
+      +`<text class="lab" x="${(a[0]+b[0])/2+10}" y="${(a[1]+b[1])/2+6}" fill="var(--warm-d)" style="fill:var(--warm-d)">+${r1(st)}cm</text>`; }
+  h+=`<circle cx="${E[0]}" cy="${E[1]}" r="14" fill="var(--warm)" stroke="var(--warm-d)" stroke-width="3"/>`;
+  if(!opened&&st===0) h+=line(add(E,n,22),add(E,n,40),'var(--warm-d)',4)+arrowHead(add(E,n,52),n,'var(--warm-d)');
+  $('#dDraw').innerHTML=h;
+  $('#dGrab').setAttribute('cx',E[0]); $('#dGrab').setAttribute('cy',E[1]);
+  $('#dLen').innerHTML=`늘어난 길이 : <b>${r1(st)}cm</b>`;
+  $('#dDoor').textContent=opened?'문 : 돌기 시작!':'문 : 그대로'; $('#dDoor').classList.toggle('go',opened);
+}
+function renderRec(){
+  const rows=[...recs].sort((a,b)=>a[0]-b[0]);
+  $('#dRec').innerHTML=rows.length?rows.map(([d,s])=>`<tr class="${d===dd?'on':''}"><td>${d}cm</td><td>${r1(s)}cm</td></tr>`).join(''):'<tr><td class="empty" colspan="2">문이 돌기 시작하면 여기에 적혀요</td></tr>';
+  $('#dN').textContent=recs.size; $('#dCore').hidden=recs.size<3;
+}
+function stopHold(){ cancelAnimationFrame(holdId); holdId=0; $('#dPull').classList.remove('down'); }
+function setStretch(v){
+  if(opened) return;
+  st=clamp(v,0,20);
+  if(st>=need(dd)-1e-9){ st=need(dd); openDoor(); }
+  drawD();
+}
+function openDoor(){
+  opened=true; stopHold(); recs.set(dd,need(dd)); renderRec();
+  stopD=tween(900,k=>{ dth=OPEN*ease(k); drawD(); });
+  say($('#dSay'),`경첩에서 ${dd}cm인 곳은 고무줄이 <b>${r1(need(dd))}cm</b> 늘어나자 문이 돌기 시작했어요!`
+    +(recs.size<3?'<small>당길 자리를 옮겨 다른 곳도 당겨 봐요</small>':'<small>경첩에서 멀수록 고무줄이 조금만 늘어나도 문이 돌아요</small>'),'good');
+}
+function letGo(){   // 문이 돌기 전에 놓으면 고무줄이 처음 길이로 돌아온다
+  stopHold(); if(opened||!st) return;
+  const s0=st; stopD=tween(250,k=>{ st=s0*(1-k); drawD(); });
+  say($('#dSay'),'문이 아직 그대로예요. 고무줄을 <b>더 길게</b> 당겨 봐요.');
+}
+const D0='<b>주황 손</b>을 아래로 끌어 고무줄을 천천히 당겨 봐요.<small>\'꾹 눌러 당기기\'를 누르고 있어도 돼요</small>';
+function closeDoor(){ stopD(); stopHold(); opened=false; dth=0; st=0; drawD(); renderRec(); say($('#dSay'),D0); }
+$('#dR').oninput=e=>{ dd=+e.target.value; $('#dRv').textContent=dd+'cm'; closeDoor(); };
+$('#dReset').onclick=closeDoor;
+{ const b=$('#dPull');
+  const go=()=>{ if(opened||holdId) return; stopD(); b.classList.add('down'); let t0=performance.now(), s0=st;
+    const f=t=>{ setStretch(s0+(t-t0)/1000*PULL); if(holdId) holdId=requestAnimationFrame(f); }; holdId=requestAnimationFrame(f); };
+  const stop=()=>{ if(holdId) letGo(); };
+  b.addEventListener('pointerdown',e=>{ e.preventDefault(); go(); });
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,stop));
+  b.addEventListener('keydown',e=>{ if((e.key===' '||e.key==='Enter')&&!e.repeat){ e.preventDefault(); go(); } });
+  b.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') stop(); });
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+draggable($('#dGrab'),$('#dSvg'),{
+  start:()=>{ if(!opened){ stopD(); stopHold(); } },
+  move:p=>{ if(!opened) setStretch((p[1]-DH[1])/DS-L0); },     // 문이 닫혀 있을 때 고무줄은 아래로 곧게
+  end:()=>{ if(!opened) letGo(); } });
+$('#dRv').textContent=dd+'cm'; closeDoor();
+
+/* ---------- ② 손이 움직인 거리 ---------- */
+// 직각까지 열면 손은 원의 4분의 1을 그린다 : 거리 × 3.14 ÷ 2 (20cm → 31cm, 70cm → 110cm)
+const HS=4, HH=[44,46];
+const arc=(d,deg)=>d*3.14*deg/180;
+let hA=20, hB=70, hth=0, hOpen=false, stopH=()=>{};
+function drawH(){
+  const u=dirOf(hth), C=['var(--warm)','var(--blue)'];
+  let h=doorTop(HH,HS,hth);
+  [hA,hB].forEach((d,i)=>{ const r=d*HS, P=add(HH,u,r);
+    if(hth>0) h+=`<path d="M${HH[0]+r} ${HH[1]}A${r} ${r} 0 0 1 ${P[0]} ${P[1]}" fill="none" stroke="${C[i]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${i?'':'10 7'}"/>`;
+  });
+  [hA,hB].forEach((d,i)=>{ const P=add(HH,u,d*HS);
+    h+=`<circle cx="${P[0]}" cy="${P[1]}" r="12" fill="${C[i]}" stroke="#fff" stroke-width="2"/><text x="${P[0]}" y="${P[1]+5}" font-size="15" fill="#fff" text-anchor="middle">${i+1}</text>`; });
+  $('#hDraw').innerHTML=h;
+  const max=arc(80,90);
+  [[hA,'#hAf','#hAv'],[hB,'#hBf','#hBv']].forEach(([d,f,v])=>{ const L=arc(d,hth); $(f).style.width=L/max*100+'%'; $(v).textContent=Math.round(L)+'cm'; });
+}
+const H0='<b>문 열기</b>를 눌러 문을 직각까지 열어 봐요.<small>두 손이 그리는 곡선의 길이를 비교해요</small>';
+function resetH(){ stopH(); hOpen=false; hth=0; $('#hGo').textContent='문 열기';
+  $('#hAd').textContent=$('#hAo').textContent=hA+'cm'; $('#hBd').textContent=$('#hBo').textContent=hB+'cm'; drawH(); say($('#hSay'),H0); }
+$('#hA').oninput=e=>{ hA=+e.target.value; resetH(); };
+$('#hB').oninput=e=>{ hB=+e.target.value; resetH(); };
+$('#hGo').onclick=()=>{
+  if(hOpen) return resetH();
+  hOpen=true; $('#hGo').textContent='문 닫기'; $('.fill.a').style.transition=$('.fill.b').style.transition='none';
+  stopH=tween(2000,k=>{ hth=90*ease(k); drawH(); },()=>{
+    const near=Math.min(hA,hB), far=Math.max(hA,hB), Ln=Math.round(arc(near,90)), Lf=Math.round(arc(far,90));
+    say($('#hSay'),near===far?'두 손이 <b>같은 자리</b>라서 움직인 거리도 같아요.<small>손 하나를 옮겨 다시 열어 봐요</small>'
+      :`경첩에서 ${far}cm인 손이 <b>${Lf-Ln}cm 더</b> 움직였어요.<small>같은 문을 똑같이 직각까지 열었는데도요</small>`,'good');
+    $('#hCore').hidden=false; $('.fill.a').style.transition=$('.fill.b').style.transition='';
+  });
+};
+resetH();
+
+/* ---------- ③ 상판 들기 ---------- */
+// 드는 힘 = 상판 무게 × 13 ÷ 거리 (상판 26cm, 무게는 가운데 13cm에 모인 것처럼 계산 · 상판 무게 = 1)
+const BS=11, BB=[72,262], BLEN=26, LIFT=45, FMAX=13/3;
+let bd=26, lth=0, lUp=false, stopL=()=>{};
+const force=d=>13/d;
+const times=f=>(Math.abs(r1(f)-f)>1e-9?'약 ':'')+r1(f)+'배';
+function drawL(){
+  const u=dirOf(-lth), P=add(BB,u,bd*BS), M=add(BB,u,13*BS), down=[0,1], up=[0,-1];
+  let deck='', x0=BB[0]-12, x1=BB[0]+BLEN*BS, y0=BB[1]-9, y1=BB[1]+9, zz=[];
+  for(let x=x0,k=0;x<=x1;x+=26,k++) zz.push(`${x},${k%2?y0:y1}`);
+  deck=`<g transform="rotate(${-lth} ${BB})"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="18" rx="2" fill="#f3dcb5" stroke="var(--wood-d)" stroke-width="2"/>
+    <polyline points="${zz.join(' ')}" fill="none" stroke="var(--wood-d)" stroke-width="2.5"/><text class="lab" x="${BB[0]+56}" y="${y1+22}">상판</text></g>`;
+  const pier=stick([324,275],[362,275])+stick([332,279],[332,326])+stick([354,279],[354,326])+stick([332,281],[354,324])+stick([354,281],[332,324]);
+  const tower=stick([50,326],[62,236])+stick([94,326],[82,236])+stick([58,236],[86,236])+stick([56,262],[88,262]);
+  $('#lDraw').innerHTML=deck+pier+tower
+    +`<circle cx="${BB[0]}" cy="${BB[1]}" r="7" fill="#c3ccd6" stroke="#4d5966" stroke-width="2.5"/><path d="M${BB[0]-3} ${BB[1]}h6M${BB[0]} ${BB[1]-3}v6" stroke="#4d5966" stroke-width="2"/>`
+    +`<text class="lab" x="6" y="190">볼트</text><text class="lab" x="6" y="208">= 회전축</text>`+line([36,214],[64,256],'var(--navy)',2)
+    +`<text class="lab" x="44" y="304" text-anchor="end">탑</text><text class="lab" x="366" y="306">교각</text>`
+    +line(add(M,down,12),add(M,down,36),'var(--steel)',5)+arrowHead(add(M,down,46),down,'var(--steel)')+`<text class="lab s" x="${M[0]+9}" y="${M[1]+40}">상판 무게</text>`
+    +line(add(P,up,12),add(P,up,40),'var(--warm-d)',6)+arrowHead(add(P,up,52),up,'var(--warm-d)',14)+`<text class="lab" x="${P[0]+10}" y="${P[1]-30}" style="fill:var(--warm-d)">들기</text>`
+    +`<circle cx="${P[0]}" cy="${P[1]}" r="6" fill="var(--warm)" stroke="var(--warm-d)" stroke-width="2"/>`;
+}
+function showForce(){
+  const F=force(bd);
+  $('#lRv').textContent=bd+'cm'; $('#lFf').style.width=F/FMAX*100+'%'; $('#lFv').textContent=times(F);
+  say($('#lSay'),`회전축에서 ${bd}cm인 곳을 들면 상판 무게의 <b>${times(F)}</b> 힘이 들어요.<small>${F<1-1e-9?'상판 무게보다 작은 힘으로 들 수 있어요':F>1+1e-9?'상판 무게보다 큰 힘이 들어야 해요':'상판 무게와 같은 힘이 들어요'}</small>`,F<=1?'good':'bad');
+}
+$('#lR').oninput=e=>{ bd=+e.target.value; drawL(); showForce(); };
+$('#lGo').onclick=()=>{
+  stopL(); lUp=!lUp; $('#lGo').textContent=lUp?'상판 내리기':'상판 들기';
+  const a=lth, b=lUp?LIFT:0;
+  stopL=tween(1100,k=>{ lth=a+(b-a)*ease(k); drawL(); },()=>{
+    say($('#lSay'),lUp?'상판이 <b>볼트</b>를 중심으로 돌아 들렸어요.<small>드는 자리를 옮겨 힘을 비교해 봐요</small>':'상판을 내렸더니 <b>교각</b>이 다시 받쳐 줘요.','good');
+    if(lUp) $('#lCore').hidden=false;
+  });
+};
+$('#lWf').style.width=1/FMAX*100+'%'; drawL(); showForce();
+
+/* ---------- ④ OX (교재 12쪽) ---------- */
+const OX=[
+  ['문이 열릴 때 회전축은 문손잡이를 지나는 직선이다.',false,'회전축은 경첩을 지나는 직선이에요.'],
+  ['경첩에서 가까운 곳을 당길수록 고무줄이 더 길게 늘어나야 문이 움직인다.',true,'회전축에서 가까운 곳을 당기면 큰 힘이 들어야 문이 돌아요.'],
+  ['손잡이를 경첩 바로 옆으로 옮기면 문을 여는 데 힘이 더 든다.',true,'경첩을 지나는 직선이 회전축이라, 그 가까이를 밀면 큰 힘이 들어요.'],
+  ['회전축에서 먼 곳을 잡으면 힘도 덜 들고, 손이 움직이는 거리도 짧아진다.',false,'힘은 덜 들지만, 손이 움직이는 거리는 길어져요.'],
+  ['내려온 상판에 실린 하중은 탑과 교각을 지나 바닥으로 전해진다.',true,'상판을 내리면 탑과 교각이 양 끝을 받쳐서, 하중이 두 지지대를 지나 바닥으로 전해져요.'],
+];
+let qi=0, score=0;
+$('#qt').textContent=OX.length;
+function showQ(){
+  $('#ox').hidden=false; $('#qn').textContent=qi+1; $('#sc').textContent=score; $('#q').textContent=OX[qi][0];
+  $('#qfb').textContent=''; $('#qfb').className='fb'; $('#qnext').hidden=true; $$('#ox button').forEach(b=>b.disabled=false);
+}
+$$('#ox button').forEach(b=>b.onclick=()=>{
+  const [,yes,why]=OX[qi], ans=yes?'O':'X', ok=b.dataset.a===ans; $$('#ox button').forEach(x=>x.disabled=true);
+  if(ok) score++;
+  $('#sc').textContent=score; $('#qfb').className='fb '+(ok?'good':'bad');
+  $('#qfb').textContent=(ok?`딩동댕! 정답은 ${ans}예요. `:`아쉬워요. 정답은 ${ans}예요. `)+why;
+  $('#qnext').textContent=qi<OX.length-1?'다음 문제':'결과 보기'; $('#qnext').hidden=false; $('#qnext').focus({preventScroll:true});
+});
+$('#qnext').onclick=()=>{
+  if(qi===OX.length){ qi=0; score=0; showQ(); return; }
+  if(++qi<OX.length){ showQ(); return; }
+  $('#q').textContent=`${OX.length}문제 중 ${score}문제를 맞혔어요!`; $('#ox').hidden=true; $('#qfb').className='fb good';
+  $('#qfb').textContent=score===OX.length?'모두 맞혔어요! 회전축에서 먼 곳을 밀면 작은 힘으로 문이 돌아요.':'앞의 탭을 다시 눌러 보고 또 도전해요.';
+  $('#qnext').textContent='다시 풀기'; if(score===OX.length) confetti();
+};
+showQ();
+
+/* ---------- 확인 (콘솔) ---------- */
+console.assert(need(20)===9&&r1(need(70))===2.6&&need(40)===4.5,'필요한 길이',need(20),need(70));
+console.assert(Math.round(arc(20,90))===31&&Math.round(arc(70,90))===110,'손이 움직인 거리');
+console.assert(force(26)===.5&&force(13)===1&&times(force(3))==='약 4.3배','드는 힘');
+
+/* ---------- 시작 (주소 끝 #tab1~#tab4 로 처음 탭 고르기) ---------- */
+const hashTab=location.hash.match(/^#tab([1-4])$/);
+showTab(hashTab?hashTab[1]-1:0);
+</script>
+</body>
+</html>
